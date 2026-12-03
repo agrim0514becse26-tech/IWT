@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SUNSTONE COLLEGE - Online Courses</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230b3d91'/><text x='8' y='12' font-size='11' text-anchor='middle' fill='white' font-family='Arial'>S</text></svg>">
+<meta name="description" content="Online College Courses - Learn with expert faculty, flexible schedules, and certified programs">
+<meta name="keywords" content="online courses, college, education, certified courses, distance learning">
+<meta name="author" content="SUNSTONE COLLEGE">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Strict single-page lock: exact 100vh with zero overflow */
+    html, body {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f5f7fa;
+        color: #000000;
+        display: flex;
+        flex-direction: column;
+        padding: 6px 14px;
+        gap: 5px;
+    }
+
+    /* Assignment Banner */
+    .question-banner {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        padding: 4px 12px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .question-banner .q-title {
+        color: #1a3c6e;
+        font-size: 0.88rem;
+        font-weight: bold;
+    }
+
+    .question-banner .q-desc {
+        color: #333333;
+        font-size: 0.74rem;
+        font-weight: bold;
+    }
+
+    /* Header & Navigation */
+    header {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        padding: 5px 12px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    header h1 {
+        font-size: 1.18rem;
+        color: #0b3d91;
+        letter-spacing: 0.5px;
+    }
+
+    header .tagline {
+        font-size: 0.76rem;
+        color: #cc0000;
+        font-style: italic;
+    }
+
+    header hr {
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+        margin: 3px 0;
+    }
+
+    nav {
+        font-size: 0.78rem;
+        color: #004080;
+        font-weight: bold;
+    }
+
+    /* Main Grid Layout */
+    main {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .grid-column {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-height: 0;
+        min-width: 0;
+    }
+
+    /* Standard Card Container */
+    .card {
+        background: #ffffff;
+        border: 1.5px solid #0b3d91;
+        border-radius: 5px;
+        padding: 6px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        min-height: 0;
+        min-width: 0;
+        text-align: center;
+    }
+
+    /* Column Section Distribution Ratios */
+    #card-welcome     { flex: 1.1; }
+    #card-features    { flex: 1.1; }
+    #card-courses     { flex: 1.25; }
+
+    #card-faculty     { flex: 1.15; }
+    #card-placements  { flex: 0.9; }
+    #card-bottom      { flex: 1.4; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: left; }
+
+    h2 {
+        font-size: 0.84rem;
+        color: #0b3d91;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    p, .text-content {
+        font-size: 0.74rem;
+        color: #333333;
+        line-height: 1.3;
+    }
+
+    /* Pill Bars and Badges */
+    .pill-group {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        margin-top: 3px;
+    }
+
+    .pill {
+        flex: 1;
+        background-color: #f0f4f8;
+        border: 1px solid #cbd5e1;
+        border-radius: 3px;
+        padding: 3px 2px;
+        font-size: 0.68rem;
+        color: #004080;
+        font-weight: bold;
+    }
+
+    /* 4-Box Feature Grid */
+    .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        text-align: left;
+    }
+
+    .feature-item {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 3px;
+        padding: 4px 6px;
+    }
+
+    .feature-item strong {
+        display: block;
+        color: #cc0000;
+        font-size: 0.72rem;
+        margin-bottom: 1px;
+    }
+
+    .feature-item span {
+        font-size: 0.68rem;
+        color: #475569;
+        line-height: 1.2;
+        display: block;
+    }
+
+    /* Specialization Badges */
+    .tag-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        justify-content: center;
+        margin-top: 3px;
+    }
+
+    .tag {
+        background-color: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1e40af;
+        border-radius: 3px;
+        padding: 2px 5px;
+        font-size: 0.66rem;
+        font-weight: 600;
+    }
+
+    /* Recruiter Logos / Badges */
+    .recruiter-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        margin-top: 3px;
+    }
+
+    .recruiter-box {
+        background: #f8fafc;
+        border: 1px dashed #94a3b8;
+        border-radius: 3px;
+        padding: 4px 2px;
+        font-size: 0.68rem;
+        font-weight: bold;
+        color: #334155;
+    }
+
+    /* Tables */
+    table {
+        width: 100%;
+        height: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 1.5px solid #0b3d91;
+        font-size: 0.73rem;
+    }
+
+    table th {
+        background-color: #f0f4f8;
+        color: #0b3d91;
+        font-size: 0.75rem;
+        padding: 3px 5px;
+        border: 1px solid #0b3d91;
+    }
+
+    table td {
+        padding: 3px 5px;
+        border: 1px solid #0b3d91;
+        vertical-align: middle;
+    }
+
+    .course-title {
+        font-size: 0.86rem;
+        color: #cc0000;
+        font-weight: bold;
+    }
+
+    .course-meta {
+        color: #004080;
+        font-size: 0.70rem;
+        line-height: 1.25;
+    }
+
+    /* Sub-sections */
+    .sub-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        height: 100%;
+    }
+
+    .sub-section h2 {
+        text-align: center;
+    }
+
+    .sub-section ol {
+        margin-left: 16px;
+        font-size: 0.71rem;
+        color: #333333;
+        line-height: 1.28;
+    }
+
+    .contact-details {
+        font-size: 0.71rem;
+        color: #333333;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .scholarship-callout {
+        background: #fef2f2;
+        border: 1px dashed #ef4444;
+        border-radius: 3px;
+        padding: 3px;
+        margin-top: 3px;
+        font-size: 0.66rem;
+        color: #991b1b;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    /* Footer */
+    footer {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        padding: 4px 12px;
+        text-align: center;
+        flex-shrink: 0;
+        font-size: 0.71rem;
+        color: #666666;
+    }
+</style>
+</head>
+<body>
+
+<!-- Question Prompt Box -->
+
+
+<!-- Header -->
+<header>
+    <h1>SUNSTONE COLLEGE</h1>
+    <div class="tagline">Where Knowledge Meets Opportunity</div>
+    <hr>
+    <nav>
+        Home | About | Courses | Faculty | Placements | Scholarships | Admission | Contact
+    </nav>
+</header>
+
+<!-- Main Balanced Single-Page Grid -->
+<main>
+    <!-- Left Column: Overview, Key Advantages & Courses -->
+    <div class="grid-column">
+        <!-- 1. Welcome Section & Accreditations -->
+        <section class="card" id="card-welcome">
+            <h2>WELCOME TO SUNSTONE COLLEGE</h2>
+            <p class="text-content">
+                Sunstone College is a premier academic institution offering flexible, accredited online degree programs. We combine academic rigour with real-world industry certifications to equip students for global career success.
+            </p>
+            <div class="pill-group">
+                <div class="pill">NAAC 'A+' Accredited</div>
+                <div class="pill">UGC-DEB Approved</div>
+                <div class="pill">AICTE Recognized</div>
+                <div class="pill">AIU Equivalence</div>
+            </div>
+        </section>
+
+        <!-- 2. Academic Features & Emerging Specializations -->
+        <section class="card" id="card-features">
+            <h2>ACADEMIC EXCELLENCE &amp; SPECIALIZATIONS</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <strong>Interactive LMS Portal</strong>
+                    <span>24/7 access to recorded lectures, doubt resolution, and e-notes.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Career Acceleration</strong>
+                    <span>Guaranteed 50+ campus recruitment interview opportunities.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Global Mentorship</strong>
+                    <span>1-on-1 industry mentorship from Fortune 500 tech architects.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Hands-on Cloud Labs</strong>
+                    <span>Practical coding sandboxes and capstone project portfolios.</span>
+                </div>
+            </div>
+            <div class="tag-container">
+                <span class="tag">AI &amp; Machine Learning</span>
+                <span class="tag">Cloud Architecture</span>
+                <span class="tag">Cyber Security</span>
+                <span class="tag">Full Stack Web Dev</span>
+                <span class="tag">Data Analytics</span>
+            </div>
+        </section>
+
+        <!-- 3. Our Courses Table -->
+        <section class="card" id="card-courses">
+            <h2>OUR DEGREE PROGRAMS</h2>
+            <table>
+                <tr>
+                    <td align="center">
+                        <span class="course-title">BCA</span><br>
+                        Bachelor of Computer Applications<br>
+                        <span class="course-meta"><b>Duration:</b> 3 Years (6 Semesters)</span><br>
+                        <span class="course-meta"><b>Eligibility:</b> 10+2 Any Stream (45%)</span><br>
+                        <span class="course-meta"><b>Fee:</b> Rs. 45,000/- Per Year</span>
+                    </td>
+                    <td align="center">
+                        <span class="course-title">MCA</span><br>
+                        Master of Computer Applications<br>
+                        <span class="course-meta"><b>Duration:</b> 2 Years (4 Semesters)</span><br>
+                        <span class="course-meta"><b>Eligibility:</b> Graduate (BCA/B.Sc/B.Tech)</span><br>
+                        <span class="course-meta"><b>Fee:</b> Rs. 60,000/- Per Year</span>
+                    </td>
+                    <td align="center">
+                        <span class="course-title">B.Tech</span><br>
+                        Bachelor of Technology (CSE)<br>
+                        <span class="course-meta"><b>Duration:</b> 4 Years (8 Semesters)</span><br>
+                        <span class="course-meta"><b>Eligibility:</b> 10+2 PCM (50% aggregate)</span><br>
+                        <span class="course-meta"><b>Fee:</b> Rs. 80,000/- Per Year</span>
+                    </td>
+                </tr>
+            </table>
+        </section>
+    </div>
+
+    <!-- Right Column: Faculty, Recruiter Network, Admission & Contact -->
+    <div class="grid-column">
+        <!-- 4. Faculty Profiles -->
+        <section class="card" id="card-faculty">
+            <h2>DISTINGUISHED FACULTY</h2>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Qualification</th>
+                    <th>Department</th>
+                    <th>Experience</th>
+                </tr>
+                <tr>
+                    <td>Dr. Ramesh Kumar</td>
+                    <td>Ph.D. Computer Science</td>
+                    <td>Computer Science</td>
+                    <td>14+ Years</td>
+                </tr>
+                <tr>
+                    <td>Prof. Sunita Sharma</td>
+                    <td>M.Tech IT (Gold Medalist)</td>
+                    <td>Information Technology</td>
+                    <td>11+ Years</td>
+                </tr>
+                <tr>
+                    <td>Dr. Amit Verma</td>
+                    <td>Ph.D. Applied Mathematics</td>
+                    <td>Mathematics &amp; Data</td>
+                    <td>16+ Years</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 5. Placement & Corporate Tie-ups -->
+        <section class="card" id="card-placements">
+            <h2>CORPORATE RECRUITMENT PARTNERS</h2>
+            <div class="recruiter-grid">
+                <div class="recruiter-box">TCS</div>
+                <div class="recruiter-box">Infosys</div>
+                <div class="recruiter-box">Wipro</div>
+                <div class="recruiter-box">Cognizant</div>
+                <div class="recruiter-box">Amazon</div>
+                <div class="recruiter-box">Microsoft</div>
+                <div class="recruiter-box">HCL Tech</div>
+                <div class="recruiter-box">Accenture</div>
+            </div>
+            <div class="pill-group">
+                <div class="pill">Highest Package: ₹18.5 LPA</div>
+                <div class="pill">Average Package: ₹5.8 LPA</div>
+                <div class="pill">350+ Placement Drives</div>
+            </div>
+        </section>
+
+        <!-- 6. Admission Process, Scholarships & Contact Support -->
+        <section class="card" id="card-bottom">
+            <div class="sub-section">
+                <h2>ADMISSION &amp; SCHOLARSHIP</h2>
+                <ol>
+                    <li>Complete online application registration.</li>
+                    <li>Upload academic documents for verification.</li>
+                    <li>Qualify Sunstone Online Aptitude Test.</li>
+                    <li>Submit semester fee and confirm seat.</li>
+                </ol>
+                <div class="scholarship-callout">
+                    Merit Scholarships: Up to 50% tuition waiver for >85% marks.
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h2>ADMISSIONS HELPDESK</h2>
+                <div class="contact-details">
+                    <strong>Email:</strong> info@sunstone

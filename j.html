@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>B.Tech Computer Science Engineering - Course Information</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Locks page to exact 1 screen without scrolling */
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #111;
+      background-color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 2px solid #222;
+      padding-bottom: 5px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .nav-bar {
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .nav-bar a {
+      color: #0044cc;
+      text-decoration: none;
+      margin: 0 4px;
+    }
+
+    /* 3 Main Columns filling all available space without box borders */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 14px;
+      flex: 1;
+      margin: 8px 0;
+      min-height: 0;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 100%;
+    }
+
+    /* Simple stretching content areas */
+    .box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    /* Clean student heading: no fancy left colored bars or colored boxes */
+    h2 {
+      font-size: 13.5px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 12px;
+      margin: 4px 0 2px 0;
+    }
+
+    p {
+      margin-bottom: 2px;
+    }
+
+    /* Standard lists for curriculum */
+    ul, ol {
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    /* Cleaned lists without bullets */
+    .no-bullets {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .no-bullets li {
+      margin-bottom: 3px;
+    }
+
+    /* Links grid */
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .links-grid a {
+      color: #0044cc;
+      text-decoration: none;
+    }
+
+    /* Standard tables to fill vertical space */
+    table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background-color: #fff;
+    }
+
+    caption {
+      font-weight: bold;
+      font-size: 11.5px;
+      text-align: left;
+      margin-bottom: 2px;
+    }
+
+    th, td {
+      border: 1px solid #555;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid #222;
+      padding-top: 5px;
+      text-align: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    footer a {
+      color: #0044cc;
+      text-decoration: none;
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header>
+    <h1>B.Tech in Computer Science Engineering</h1>
+    <p>Course Information Page</p>
+    <div class="nav-bar">
+      <a href="#overview">Overview</a> |
+      <a href="#subjects">Subjects</a> |
+      <a href="#schedule">Timetable</a> |
+      <a href="#evaluation">Evaluation</a> |
+      <a href="#careers">Careers</a> |
+      <a href="#resources">Resources</a> |
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Content Container -->
+  <div class="main-grid">
+
+    <!-- Column 1: Overview, Course Details, Learning Outcomes, Links -->
+    <div class="col">
+      <div class="box" style="flex: 2.2;">
+        <div id="overview">
+          <h2>Course Overview</h2>
+          <p>This program covers the theory and practice of computing, from programming basics to advanced software and systems design.</p>
+        </div>
+
+        <div>
+          <h3>Course Details</h3>
+          <ul class="no-bullets">
+            <li><strong>Degree:</strong> Bachelor of Technology (B.Tech)</li>
+            <li><strong>Branch:</strong> Computer Science Engineering</li>
+            <li><strong>Duration:</strong> 4 Years (8 Semesters)</li>
+            <li><strong>Eligibility:</strong> 10+2 with Physics, Chemistry and Mathematics</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Learning Outcomes</h3>
+          <ul>
+            <li>Write programs in C, C++, Java and Python</li>
+            <li>Design efficient algorithms and data structures</li>
+            <li>Build web and database applications</li>
+            <li>Understand operating systems and computer networks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" id="resources" style="flex: 0.9;">
+        <h2>Useful Links</h2>
+        <ul class="links-grid">
+          <li>&bull; <a href="https://www.geeksforgeeks.org/" target="_blank">GeeksforGeeks</a></li>
+          <li>&bull; <a href="https://www.w3schools.com/" target="_blank">W3Schools</a></li>
+          <li>&bull; <a href="https://nptel.ac.in/" target="_blank">NPTEL Courses</a></li>
+          <li>&bull; <a href="https://leetcode.com/" target="_blank">LeetCode</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Column 2: Subjects by Year -->
+    <div class="col">
+      <div class="box" id="subjects">
+        <h2>Subjects by Year</h2>
+        
+        <div>
+          <h3>1. First Year</h3>
+          <ul>
+            <li>Programming in C</li>
+            <li>Engineering Mathematics</li>
+            <li>Engineering Physics</li>
+            <li>Digital Electronics</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>2. Second Year</h3>
+          <ol type="a">
+            <li>Data Structures</li>
+            <li>Object Oriented Programming</li>
+            <li>Computer Organization and Architecture</li>
+            <li>Discrete Mathematics</li>
+          </ol>
+        </div>
+
+        <div>
+          <h3>3. Third Year</h3>
+          <ul>
+            <li>Database Management Systems</li>
+            <li>Operating Systems</li>
+            <li>Computer Networks</li>
+            <li>Design and Analysis of Algorithms
+              <ul style="padding-left: 14px;">
+                <li>Divide and Conquer</li>
+                <li>Dynamic Programming</li>
+                <li>Greedy Algorithms</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>4. Fourth Year</h3>
+          <ol type="a">
+            <li>Artificial Intelligence</li>
+            <li>Machine Learning</li>
+            <li>Cloud Computing</li>
+            <li>Major Project</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 3: Timetable, Evaluation, Careers, Contact -->
+    <div class="col">
+      <div class="box" id="schedule" style="flex: 1.4;">
+        <h2>Weekly Timetable (Sample)</h2>
+        <table>
+          <caption><b>Class Timetable</b></caption>
+          <tr>
+            <th>Day</th>
+            <th>9:00 - 10:00</th>
+            <th>10:00 - 11:00</th>
+            <th>11:30 - 1:30</th>
+          </tr>
+          <tr>
+            <td>Monday</td>
+            <td>Data Structures</td>
+            <td>DBMS</td>
+            <td>Data Structures Lab</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td>Operating Systems</td>
+            <td>Computer Networks</td>
+            <td>DBMS Lab</td>
+          </tr>
+          <tr>
+            <td>Wednesday</td>
+            <td>Algorithms</td>
+            <td>Operating Systems</td>
+            <td>OS Lab</td>
+          </tr>
+          <tr>
+            <td>Thursday</td>
+            <td>Computer Networks</td>
+            <td>Algorithms</td>
+            <td>Networks Lab</td>
+          </tr>
+          <tr>
+            <td>Friday</td>
+            <td>DBMS</td>
+            <td colspan="2">Seminar / Project Work</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="box" id="evaluation" style="flex: 1.1;">
+        <h2>Evaluation Scheme</h2>
+        <table>
+          <tr>
+            <th>Component</th>
+            <th>Marks</th>
+          </tr>
+          <tr>
+            <td>Mid-Semester Exam</td>
+            <td>25</td>
+          </tr>
+          <tr>
+            <td>Assignments and Quizzes</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>Practical / Lab</td>
+            <td>20</td>
+          </tr>
+          <tr>
+            <td>End-Semester Exam</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <th>Total</th>
+            <th>100</th>
+          </tr>
+        </table>
+      </div>
+
+      <div class="box" id="careers" style="flex: 0.9;">
+        <h2>Career Options &amp; Contact</h2>
+        <ul class="no-bullets">
+          <li>&bull; Software Developer | Cloud / DevOps Engineer</li>
+          <li>&bull; Data Scientist (Machine Learning, Data Analyst)</li>
+          <li>&bull; Network and Cyber Security Engineer</li>
+        </ul>
+        <div id="contact" style="margin-top: 4px; font-size: 12px;">
+          <strong>Contact:</strong> Email: <a href="mailto:cse@example.com" style="color: #0044cc; text-decoration: none;">cse@example.com</a> | Phone: +91 98765 43210
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Department of Computer Science Engineering | 
+      <a href="#top">Back to Top</a> | 
+      <a href="#overview">Home</a> | 
+      <a href="#contact">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>

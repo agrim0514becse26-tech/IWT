@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Portal</title>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Strict single-page fit: exactly 100vh, zero scrolling */
+    html, body {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+        display: flex;
+        flex-direction: column;
+        padding: 12px 18px;
+        gap: 10px;
+    }
+
+    /* Minimal Charcoal Top Bar */
+    header {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 10px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.3px;
+    }
+
+    header p {
+        font-size: 0.88rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    /* Main Container: 2-Column Grid Filling All Remaining Height */
+    main {
+        flex: 1;
+        min-height: 0;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .form-column {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0;
+    }
+
+    /* Clean Fieldsets: space-evenly distributes content across the whole card */
+    fieldset {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        min-height: 0;
+    }
+
+    /* Proportional heights */
+    #personal-info { flex: 1.35; }
+    #security-info { flex: 0.95; }
+    #academic-info { flex: 1.1; }
+    #address-info  { flex: 1.2; }
+
+    legend {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #0f172a;
+        padding: 0 6px;
+    }
+
+    /* Form Rows and Fields */
+    .form-row {
+        display: flex;
+        gap: 10px;
+    }
+
+    .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    /* Inputs, Selects, and Textareas */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="password"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 6px 9px;
+        border: 1px solid #94a3b8;
+        border-radius: 4px;
+        font-size: 0.92rem;
+        font-family: inherit;
+        background-color: #ffffff;
+        color: #0f172a;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #0f172a;
+        box-shadow: 0 0 0 1px #0f172a;
+    }
+
+    textarea {
+        resize: none;
+        height: 52px;
+    }
+
+    /* Radio and Checkbox Blocks */
+    .option-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        padding: 5px 10px;
+    }
+
+    .option-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.88rem;
+        color: #334155;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+        accent-color: #0f172a;
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+    }
+
+    /* Declaration Checkbox */
+    .declaration {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 6px 10px;
+    }
+
+    .declaration label {
+        font-size: 0.84rem;
+        color: #334155;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* Action Buttons (High contrast, minimal color) */
+    .button-group {
+        display: flex;
+        gap: 10px;
+    }
+
+    button, input[type="submit"], input[type="reset"] {
+        padding: 7px 14px;
+        border-radius: 4px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background 0.15s ease;
+    }
+
+    .btn-submit {
+        background-color: #0f172a;
+        color: #ffffff;
+        flex: 2;
+    }
+
+    .btn-submit:hover {
+        background-color: #1e293b;
+    }
+
+    .btn-draft {
+        background-color: #f1f5f9;
+        color: #1e293b;
+        border-color: #cbd5e1;
+        flex: 1;
+    }
+
+    .btn-draft:hover {
+        background-color: #e2e8f0;
+    }
+
+    .btn-reset {
+        background-color: #ffffff;
+        color: #475569;
+        border-color: #cbd5e1;
+        flex: 1;
+    }
+
+    .btn-reset:hover {
+        background-color: #f1f5f9;
+        color: #0f172a;
+    }
+
+    /* Minimal Footer */
+    footer {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 6px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+        font-size: 0.82rem;
+        color: #64748b;
+    }
+
+    footer strong {
+        color: #0f172a;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Student Registration &amp; Admission Portal</h1>
+    <p>Academic Year 2026&ndash;2027 &bull; Official Form</p>
+</header>
+
+<main>
+    <form action="#" method="post">
+        <!-- Left Column: Personal Information & Account Security -->
+        <div class="form-column">
+            <!-- 1. Personal Details -->
+            <fieldset id="personal-info">
+                <legend>Personal &amp; Contact Details</legend>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name *</label>
+                        <input type="text" id="first-name" name="first-name" required placeholder="First name">
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name *</label>
+                        <input type="text" id="last-name" name="last-name" required placeholder="Last name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <div class="option-group">
+                            <label class="option-label">
+                                <input type="radio" name="gender" value="male" required> Male
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="gender" value="female"> Female
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="gender" value="other"> Other
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="student@college.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guardian">Parent / Guardian Name *</label>
+                        <input type="text" id="guardian" name="guardian" required placeholder="Full guardian name">
+                    </div>
+                    <div class="form-group">
+                        <label for="emergency-contact">Emergency Contact No. *</label>
+                        <input type="tel" id="emergency-contact" name="emergency-contact" required placeholder="Emergency phone">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- 2. Security Setup -->
+            <fieldset id="security-info">
+                <legend>Portal Credentials &amp; Security</legend>
+
+                <div class="form-group">
+                    <label for="student-id">Assigned Application / Roll Number *</label>
+                    <input type="text" id="student-id" name="student-id" required placeholder="e.g. 2610990001">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Create Password *</label>
+                        <input type="password" id="password" name="password" required placeholder="At least 8 characters">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password *</label>
+                        <input type="password" id="confirm-password" name="confirm-password" required placeholder="Re-enter password">
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <!-- Right Column: Academic Information, Address & Submission -->
+        <div class="form-column">
+            <!-- 3. Academic Details -->
+            <fieldset id="academic-info">
+                <legend>Academic Information</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="degree">Degree Program *</label>
+                        <select id="degree" name="degree" required>
+                            <option value="">-- Select Degree --</option>
+                            <option value="btech" selected>Bachelor of Technology (B.Tech)</option>
+                            <option value="bca">Bachelor of Computer Applications (BCA)</option>
+                            <option value="mtech">Master of Technology (M.Tech)</option>
+                            <option value="mca">Master of Computer Applications (MCA)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Department / Branch *</label>
+                        <select id="branch" name="branch" required>
+                            <option value="">-- Select Branch --</option>
+                            <option value="cse" selected>Computer Science &amp; Engineering</option>
+                            <option value="ai">Artificial Intelligence &amp; ML</option>
+                            <option value="ece">Electronics &amp; Communication</option>
+                            <option value="me">Mechanical Engineering</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="batch">Academic Batch *</label>
+                        <select id="batch" name="batch" required>
+                            <option value="2026-2030" selected>2026 &ndash; 2030 (Regular)</option>
+                            <option value="2026-2029">2026 &ndash; 2029 (Lateral Entry)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Campus Residence *</label>
+                        <div class="option-group">
+                            <label class="option-label">
+                                <input type="radio" name="residence" value="hostel" required checked> Hosteller
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="residence" value="day"> Day Scholar
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- 4. Address, Clubs & Submit -->
+            <fieldset id="address-info">
+                <legend>Residential Address &amp; Submission</legend>
+
+                <div class="form-group">
+                    <label for="address">Permanent Residential Address *</label>
+                    <textarea id="address" name="address" required placeholder="House/Flat No., Street, City, State, PIN Code"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Extracurricular Interests (Check all that apply):</label>
+                    <div class="option-group">
+                        <label class="option-label">
+                            <input type="checkbox" name="clubs" value="coding" checked> Coding
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="clubs" value="robotics"> Robotics
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="clubs" value="sports"> Athletics
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="clubs" value="music"> Music &amp; Arts
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Honor Declaration -->
+                <div class="declaration">
+                    <input type="checkbox" id="declaration" name="declaration" required>
+                    <label for="declaration">
+                        I certify that all details submitted above are true and complete.
+                    </label>
+                </div>
+
+                <!-- Submit / Draft / Reset -->
+                <div class="button-group">
+                    <input type="submit" value="Submit Registration" class="btn-submit">
+                    <button type="button" class="btn-draft">Save Draft</button>
+                    <input type="reset" value="Reset" class="btn-reset">
+                </div>
+            </fieldset>
+        </div>
+    </form>
+</main>
+
+<footer>
+    <p>Admissions Office: <strong>admissions@college.edu</strong> &bull; Helpline: <strong>+91 (01762) 507000</strong></p>
+    <p>&copy; 2026 Academic Admissions Bureau</p>
+</footer>
+
+</body>
+</html>

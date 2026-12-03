@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    .flex-container {
+      display: flex;
+      flex-wrap: wrap; 
+      gap: 15px;
+      padding: 20px;
+      background-color: rgb(173, 199, 232);
+    }
+
+    .flex-item {
+      flex: 1 1 calc(30% - 35px); 
+      box-sizing: border-box;
+      background-color: #31a9c7;
+      color: rgb(8, 30, 90);
+      padding: 50px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      border-radius: 6px;
+    }
+
+    .box-1:hover {
+      background-color: #27ae60;
+      transform: scale(1.08) rotate(40deg);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Box 2: Slight Rotation + Zoom */
+    .box-2:hover {
+      transform: rotate(5deg) scale(1.05);
+      background-color: #3498db;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Box 3: Lift Up with Shadow */
+    .box-3:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+      background-color: #9b59b6;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Box 4: Tilt Left (Counter-Clockwise) */
+    .box-4:hover {
+      transform: rotate(250000000000000000deg);
+      transition: transform 10s ease-in-out;
+      background-color: #9917a8;
+    }
+
+    /* Box 5: Zoom Out (Shrink) */
+    .box-5:hover {
+      transform: scale(0.92);
+      background-color: #e74c3c;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Box 6: 3D Flip Effect */
+    .box-6:hover {
+      transform: perspective(600px) rotateY(15deg);
+      background-color: #1abc9c;
+    } /* <-- Missing brace added here */
+
+    .pulse-box {
+      width: 150px;
+      height: 150px;
+      background-color: #3b82f6;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .pulse-box:hover {
+      animation: zoom-blink-rotate 0.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes zoom-blink-rotate {
+      0% {
+        transform: scale(1) rotate(0deg);
+        background-color: #3b82f6;
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.15) rotate(15deg);
+        background-color: #ef4444;
+        opacity: 0.4;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-box:hover {
+        animation: none;
+      }
+    } /* <-- Removed the extra closing brace that was here */
+  </style>
+</head>
+<body>
+
+  <div class="flex-container">
+    <div class="flex-item box-1">Box 1</div>
+    <div class="flex-item box-2">Box 2</div>
+    <div class="flex-item box-3">Box 3</div>
+    <div class="flex-item box-4">Box 4</div>
+    <div class="flex-item box-5">Box 5</div>
+    <div class="flex-item pulse-box">zoom pulse</div>
+  </div>
+
+</body>
+</html>

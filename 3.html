@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Computer Science & Engineering</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 10px 20px;
+            background-color: rgb(168, 194, 202);
+            font-size: 14.5px;
+            line-height: 1.45;
+            color: #111;
+        }
+
+        /* All boxes share the exact same background tone as the body */
+        header, nav, main, section, article, aside, footer {
+            padding: 9px 15px;
+            margin-bottom: 9px;
+            border: 1px solid #0b573a;
+            background-color: rgb(168, 194, 202);
+        }
+
+        header {
+            text-align: center;
+        }
+
+        nav {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        nav p {
+            margin-top: 4px;
+            font-size: 15px;
+        }
+
+        nav a {
+            color: #0b573a;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 0 6px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        article {
+            margin: 6px 0;
+            padding: 7px 12px;
+            border: 1px dashed #555;
+            background-color: rgb(168, 194, 202);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        p {
+            margin: 4px 0;
+        }
+
+        .sub-header {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .center-text {
+            text-align: center;
+        }
+
+        .right-text {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Department of Computer Science & Engineering</h1>
+        <p class="sub-header">Chitkara University, Punjab</p>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        Some useful links to navigate through the page:
+        <p>
+            <a href="#about">About Us</a> |
+            <a href="#courses">Courses</a> |
+            <a href="#events">News & Events</a> |
+            <a href="#notices">Notice Board</a> |
+            <a href="#contact">Contact</a>
+        </p>
+    </nav>
+
+    <main>
+        <!-- Section 1: About -->
+        <section id="about">
+            <h2>About the Department</h2>
+            <p>
+                The Department of Computer Science & Engineering offers undergraduate 
+                and postgraduate programs. It focuses on core programming, problem-solving, 
+                data structures, web development, and software engineering principles.
+            </p>
+        </section>
+
+        <!-- Section 2: Courses -->
+        <section id="courses">
+            <h2>Courses Offered</h2>
+            <p class="center-text">
+                B.E. in Computer Science & Engineering (4-Year Degree) &nbsp;|&nbsp;
+                B.E. in CSE with Specialization in Artificial Intelligence &nbsp;|&nbsp;
+                Master of Technology (M.Tech) in Computer Science
+            </p>
+        </section>
+
+        <!-- Section 3: Events -->
+        <section id="events">
+            <h2>Department News & Events</h2>
+
+            <!-- Article 1 -->
+            <article>
+                <h3>Coding Club Hackathon 2026</h3>
+                <p><strong>Date:</strong> October 28, 2026</p>
+                <p class="center-text">
+                    The annual coding competition will be organized in Computer Lab 2. 
+                    First-year students are encouraged to register and participate in C/C++ problem-solving.
+                </p>
+            </article>
+
+            <!-- Article 2 -->
+            <article>
+                <h3>Seminar on Web Technology</h3>
+                <p><strong>Date:</strong> November 12, 2026</p>
+                <p class="center-text">
+                    A guest lecture on modern semantic web standards and client-side scripting 
+                    will be held in the department auditorium.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <!-- Aside: Notice Board -->
+    <aside id="notices">
+        <h3 class="center-text">Notice Board</h3>
+        <p class="center-text">Submit Web Technology assignment and lab files by Friday evening to avoid late submission penalties. Mid-semester practical examination dates will be announced shortly.</p>
+        <p class="center-text">Coding club orientations are scheduled for 4:00 PM this Thursday.</p>
+    </aside>
+
+    <!-- Footer: Contact & Copyright -->
+    <footer id="contact">
+        <h3>Contact Us</h3>
+        <p class="center-text">Department of Computer Science & Engineering</p>
+        <p class="center-text">Chitkara University, Chandigarh-Patiala National Highway (NH-64), Punjab</p>
+        <p class="center-text">Email: cse@chitkara.edu.in</p>
+        <p class="right-text">&copy; 2026 Department of CSE. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

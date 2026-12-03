@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Personal Profile -</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #c7afafb3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #222;
+            padding: 24px 40px;
+            line-height: 1.5;
+        }
+
+        /* Header Area */
+        header {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #333;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1.5px solid #7d6b6b;
+            margin: 14px 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-size: 17px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            border-left: 4px solid #4a3b3b;
+            padding-left: 8px;
+        }
+
+        /* 2-Column Top Section: Profile Details + Image Card */
+        .top-section {
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 16px;
+            font-size: 14px;
+        }
+
+        .info-item {
+
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .profile-card {
+            text-align: center;
+        }
+
+        .profile-card img {
+            width: 170px;
+            height: 170px;
+            border-radius: 6px;
+            border: 3px solid #3d3131;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 3-Column Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .skill-box {
+                      padding: 10px 12px;
+            border-radius: 5px;
+            border-left: 3px solid #5a4747;
+            font-size: 13.5px;
+        }
+
+        .skill-box b {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        /* 2-Column Academic & Projects Section */
+        .two-column-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card {
+           
+            padding: 12px 14px;
+            border-radius: 5px;
+            font-size: 13.5px;
+        }
+
+        .card ul {
+            margin-left: 18px;
+            margin-top: 6px;
+        }
+
+        .card li {
+            margin-bottom: 4px;
+        }
+
+        /* Hobbies Badges */
+        .hobbies-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .hobby-tag {
+            
+            border: 1px solid #6b5858;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        /* Contact & Footer */
+        .contact-bar {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            
+            padding: 10px 14px;
+            border-radius: 5px;
+            font-size: 13.5px;
+            margin-top: 10px;
+        }
+
+        .contact-bar a {
+            color: #1a2a4b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-bar a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #3e3333;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Personal Profile</h1>
+        <p class="subtitle">
+            <b>First-Year Undergraduate Student</b>  
+            <b>B.E. Computer Science & Engineering</b>  
+            Aspiring Software Developer
+        </p>
+    </header>
+
+    <hr>
+
+    <!-- Top Section: Personal Details + Image -->
+    <div class="top-section">
+        <div>
+            <h2>Personal Information</h2>
+            <div  class="info-grid">
+                <div class="info-item"><b>Full Name:</b> Agrim Bhanote</div>
+                <div class="info-item"><b>Current Location:</b> Ludhiana, Punjab, India</div>
+                <div class="info-item"><b>Nationality:</b> Indian</div>
+                <div class="info-item"><b>Languages:</b> English, Hindi, Punjabi</div>
+                <div class="info-item"><b>Father's Details:</b> Mr. Ranjan Bhanote (Educator)</div>
+                <div class="info-item"><b>Mother's Details:</b> Mrs. Rachna (Educator)</div>
+                <div class="info-item"><b>Academic Standing:</b> 1st Year CSE (Semester I/II)</div>
+                <div class="info-item"><b>Focus Area:</b> Systems, Web Architecture & Logic</div>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <img src="a.jpeg" alt="Agrim Bhanote Profile Picture">
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Academic Profile & Current Focus -->
+    <div class="two-column-block">
+        <div class="card">
+            <h2>Academic Profile</h2>
+            <p>
+                Currently pursuing a <b>Bachelor of Engineering (B.E.) in Computer Science & Engineering</b>. 
+                Focusing on building rigorous foundations in procedural thinking, algorithms, and applied engineering mathematics.
+            </p>
+            <ul>
+                <li><b>Engineering Mathematics:</b> Multivariable calculus, partial derivatives, and linear algebra.</li>
+                <li><b>Computer Fundamentals:</b> Digital logic, computer system organization, and data representations.</li>
+            </ul>
+        </div>
+
+        <div class="info-item">
+            <h2>Hobbies</h2>
+            <p>Hands-on development exercises built to reinforce core body:</p>
+            <ul>
+                <li><b>Playing Cricket:</b> Playing and watching cricket in evry season</li></ul></br>
+                <li><b> Playing Football:</b> i love to play foot ball in ground </li></br>
+                <li><b>Watching Movies:</b>i love to watch action , horror , cinematic movies</li>
+            </ul>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Technical Skills Grid (3 Columns) -->
+    <h2>Technical Skills & Tooling</h2>
+    <div class="skills-grid">
+        <div class="skill-box">
+            <b>Programming & Logic</b>
+            C (Pointers, Memory Allocation, Data Structures foundations), Algorithmic Thinking, Problem Decomposition.
+        </div>
+        <div class="skill-box">
+            <b>Web Development</b>
+            Semantic HTML5, CSS3 Grid & Flexbox, JavaScript DOM manipulation, Responsive Layouts.
+        </div>
+        <div class="skill-box">
+            <b>Environments & Tools</b>
+            Ubuntu Linux, Bash CLI navigation, Git version control, GitHub, VS Code, VirtualBox.
+        </div>
+    </div>
+
+    <hr>
+
+    

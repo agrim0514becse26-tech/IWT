@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Student Portal - Access your courses, grades, announcements and student services">
+<meta name="keywords" content="student portal, college, courses, grades, announcements">
+<meta name="author" content="College Student Portal">
+<title>Student Portal - College Dashboard</title>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Lock page strictly to 1 page (100% viewport height, no scrollbars) */
+    html, body {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f9;
+        color: #334155;
+        display: flex;
+        flex-direction: column;
+        padding: 8px 12px;
+        gap: 6px;
+    }
+
+    /* College Top Header & Navigation */
+    header {
+        background-color: #1e3a8a;
+        color: #ffffff;
+        border-radius: 6px;
+        padding: 6px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    header h1 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    nav h2 {
+        display: none;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 6px;
+    }
+
+    nav a {
+        color: #e0e7ff;
+        text-decoration: none;
+        font-size: 0.8rem;
+        padding: 3px 8px;
+        border-radius: 4px;
+        transition: background 0.15s;
+    }
+
+    nav a:hover {
+        background-color: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+    }
+
+    /* Balanced 2-Column Grid */
+    main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 6px;
+        min-height: 0; /* Prevents flex children from pushing past 100vh */
+    }
+
+    .column {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-height: 0;
+    }
+
+    /* Clean Card Containers */
+    section {
+        background: #ffffff;
+        border: 1px solid #dcdfe4;
+        border-radius: 6px;
+        padding: 7px 11px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    h2 {
+        font-size: 0.86rem;
+        color: #1e3a8a;
+        font-weight: 600;
+        border-bottom: 1.5px solid #e2e8f0;
+        padding-bottom: 2px;
+        margin-bottom: 5px;
+        flex-shrink: 0;
+    }
+
+    p, li, td, th, label {
+        font-size: 0.77rem;
+        line-height: 1.35;
+        color: #475569;
+    }
+
+    /* Left Column Distribution */
+    #home {
+        flex: 0.55;
+        justify-content: center;
+    }
+
+    #courses {
+        flex: 1.45;
+    }
+
+    #contact {
+        flex: 1.2;
+    }
+
+    /* Clean Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.75rem;
+        flex: 1;
+    }
+
+    table th, table td {
+        border: 1px solid #e2e8f0;
+        padding: 3px 6px;
+        text-align: left;
+    }
+
+    table th {
+        background-color: #f8fafc;
+        color: #1e293b;
+        font-weight: 600;
+    }
+
+    table tbody tr:nth-child(even) {
+        background-color: #fbfcfd;
+    }
+
+    /* Right Column Distribution (Calibrated to fit exact page) */
+    #announcements {
+        flex: 1.25;
+        justify-content: space-between;
+    }
+
+    article {
+        border-bottom: 1px dashed #e2e8f0;
+        padding-bottom: 3px;
+    }
+
+    article:last-of-type {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    article h3 {
+        font-size: 0.79rem;
+        color: #0f172a;
+        font-weight: 600;
+    }
+
+    article time {
+        font-size: 0.7rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    #resources {
+        flex: 1.35;
+    }
+
+    /* Forms & Inputs */
+    fieldset {
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 4px 8px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    legend {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #1e3a8a;
+        padding: 0 4px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 6px;
+    }
+
+    .form-field {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    input[type="text"], input[type="email"], select, textarea {
+        width: 100%;
+        padding: 2px 5px;
+        border: 1px solid #cbd5e1;
+        border-radius: 3px;
+        font-size: 0.75rem;
+        font-family: inherit;
+        background: #ffffff;
+    }
+
+    textarea {
+        resize: none;
+        height: 26px;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 6px;
+        margin-top: 3px;
+    }
+
+    input[type="submit"], input[type="reset"] {
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid transparent;
+    }
+
+    input[type="submit"] {
+        background-color: #1e3a8a;
+        color: #ffffff;
+        flex: 1;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #1d4ed8;
+    }
+
+    input[type="reset"] {
+        background-color: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #475569;
+    }
+
+    /* Bottom Sub-Row for Right Column */
+    .bottom-split {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        min-height: 0;
+    }
+
+    #grades form {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: calc(100% - 18px);
+    }
+
+    /* Quick Links */
+    #quick-links ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        height: calc(100% - 18px);
+        align-content: space-between;
+    }
+
+    #quick-links a {
+        text-decoration: none;
+        color: #1e3a8a;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 3px;
+        padding: 2px 4px;
+        display: block;
+        font-size: 0.72rem;
+        text-align: center;
+        transition: background 0.15s;
+    }
+
+    #quick-links a:hover {
+        background: #eff6ff;
+    }
+
+    /* Footer */
+    footer {
+        background: #ffffff;
+        border: 1px solid #dcdfe4;
+        border-radius: 6px;
+        padding: 4px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    footer p {
+        font-size: 0.73rem;
+        color: #64748b;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Student Portal</h1>
+    <nav>
+        <h2>Navigation</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">My Courses</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#announcements">Announcements</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#grades">Grades</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- Left Column: Welcome + Both Tables (Wide & Spacious) -->
+    <div class="column">
+        <section id="home">
+            <h2>Welcome to Your Student Portal</h2>
+            <p>Access your courses, academic records, announcements, and student support services directly from this dashboard.</p>
+        </section>
+
+        <section id="courses">
+            <h2>My Courses</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Instructor</th>
+                        <th>Schedule</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CS101</td>
+                        <td>Introduction to Computer Science</td>
+                        <td>Dr. Sarah Johnson</td>
+                        <td>Mon/Wed 10:00 AM - 11:30 AM</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>MATH201</td>
+                        <td>Calculus II</td>
+                        <td>Prof. Michael Chen</td>
+                        <td>Tue/Thu 9:00 AM - 10:30 AM</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>ENG102</td>
+                        <td>English Composition</td>
+                        <td>Dr. Emily Roberts</td>
+                        <td>Mon/Wed 2:00 PM - 3:30 PM</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>HIST110</td>
+                        <td>World History</td>
+                        <td>Prof. James Wilson</td>
+                        <td>Tue/Thu 1:00 PM - 2:30 PM</td>
+                        <td>Active</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Office / Unit</th>
+                        <th>Email Contact</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Academic Office</td>
+                        <td>academic@college.edu</td>
+                        <td>(555) 123-4567</td>
+                    </tr>
+                    <tr>
+                        <td>Library Desk</td>
+                        <td>library@college.edu</td>
+                        <td>(555) 123-4568</td>
+                    </tr>
+                    <tr>
+                        <td>Career Services</td>
+                        <td>careers@college.edu</td>
+                        <td>(555) 123-4569</td>
+                    </tr>
+                    <tr>
+                        <td>Student Counseling</td>
+                        <td>counseling@college.edu</td>
+                        <td>(555) 123-4570</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Right Column: Announcements, Compact Forms & Links (Zero Overflow) -->
+    <div class="column">
+        <section id="announcements">
+            <h2>Announcements</h2>
+            <article>
+                <h3>Midterm Exam Schedule Released</h3>
+                <p><time datetime="2026-10-10">October 10, 2026</time> &mdash; Fall 2026 exam schedule has been published. Please check your course pages for dates.</p>
+            </article>
+            <article>
+                <h3>Library Extended Hours</h3>
+                <p><time datetime="2026-10-05">October 5, 2026</time> &mdash; Main library will remain open until 12:00 AM during exams (Oct 15 &ndash; Oct 30).</p>
+            </article>
+            <article>
+                <h3>Career Fair 2026 Registration Open</h3>
+                <p><time datetime="2026-09-28">September 28, 2026</time> &mdash; Registration is open for the Annual Career Fair on November 15, 2026.</p>
+            </article>
+        </section>
+
+        <section id="resources">
+            <h2>Student Resources</h2>
+            <form action="#" method="post" style="height: 100%;">
+                <fieldset>
+                    <legend>Request Academic Support</legend>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="support-name">Full Name:</label>
+                            <input type="text" id="support-name" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-field">
+                            <label for="support-type">Support Type:</label>
+                            <select id="support-type" name="support-type">
+                                <option value="">-- Select --</option>
+                                <option value="tutoring">Tutoring</option>
+                                <option value="counseling">Counseling</option>
+                                <option value="financial-aid">Financial Aid</option>
+                                <option value="career">Career Services</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="support-email">Email Address:</label>
+                        <input type="email" id="support-email" name="email" required placeholder="student@college.edu">
+                    </div>
+                    <div class="form-field">
+                        <label for="support-message">Message:</label>
+                        <textarea id="support-message" name="message" placeholder="Describe your request..."></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <input type="submit" value="Submit Request">
+                        <input type="reset" value="Clear">
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Compact Bottom Row for Grades & Quick Links -->
+        <div class="bottom-split">
+            <section id="grades">
+                <h2>Grades</h2>
+                <form action="#" method="post">
+                    <div class="form-field">
+                        <label for="student-id">Student ID:</label>
+                        <input type="text" id="student-id" name="student-id" required placeholder="ID Number">
+                    </div>
+                    <div class="form-field">
+                        <label for="semester">Semester:</label>
+                        <select id="semester" name="semester">
+                            <option value="">-- Choose --</option>
+                            <option value="fall2026" selected>Fall 2026</option>
+                            <option value="spring2026">Spring 2026</option>
+                            <option value="fall2025">Fall 2025</option>
+                        </select>
+                    </div>
+                    <input type="submit" value="View Grades">
+                </form>
+            </section>
+
+            <section id="quick-links">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="#">Handbook</a></li>
+                    <li><a href="#">Calendar</a></li>
+                    <li><a href="#">Campus Map</a></li>
+                    <li><a href="#">Catalog</a></li>
+                    <li><a href="#">IT Help</a></li>
+                    <li><a href="#">수강신청</a></li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 College Student Portal. All rights reserved.</p>
+    <p>IT Help Desk: (555) 123-4580 | ithelp@college.edu</p>
+</footer>
+
+</body>
+</html>
