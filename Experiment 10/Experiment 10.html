@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question 10 - Accessible College Student Portal</title>
+<meta name="description" content="Accessible college student portal webpage with semantic HTML and keyboard-friendly navigation">
+<meta name="keywords" content="college, student portal, accessible, education, WCAG">
+<meta name="author" content="ACCESSIBLE COLLEGE PORTAL">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Strict single-page lock: exact 100vh with zero overflow */
+    html, body {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f0f4f8;
+        color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        padding: 6px 14px;
+        gap: 5px;
+    }
+
+    /* Screen Reader Skip Navigation Link */
+    .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 10px;
+        background: #0b3d91;
+        color: #ffffff;
+        padding: 6px 12px;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 4px;
+        z-index: 100;
+        transition: top 0.2s;
+    }
+    .skip-link:focus {
+        top: 8px;
+    }
+
+    /* High-contrast accessible focus outlines */
+    a:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible {
+        outline: 2.5px solid #0b3d91;
+        outline-offset: 2px;
+    }
+
+    /* Assignment Banner */
+    .question-banner {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        padding: 4px 12px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .question-banner .q-title {
+        color: #1a3c6e;
+        font-size: 0.88rem;
+        font-weight: bold;
+    }
+
+    .question-banner .q-desc {
+        color: #333333;
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    /* Header & Navigation Bar */
+    header {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        padding: 5px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .brand-group h1 {
+        font-size: 1.15rem;
+        color: #0b3d91;
+        letter-spacing: 0.5px;
+        line-height: 1.1;
+    }
+
+    .brand-group p {
+        font-size: 0.74rem;
+        color: #475569;
+        font-style: italic;
+    }
+
+    nav {
+        font-size: 0.78rem;
+    }
+
+    nav a {
+        color: #004080;
+        text-decoration: underline;
+        font-weight: bold;
+        padding: 2px 4px;
+    }
+
+    nav a:hover {
+        color: #cc0000;
+        background-color: #e2e8f0;
+        border-radius: 3px;
+    }
+
+    /* Main Grid: 2 Columns filling all available viewport height */
+    main {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .grid-column {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-height: 0;
+        min-width: 0;
+    }
+
+    /* Standard Card Container */
+    .card {
+        background: #ffffff;
+        border: 1.5px solid #0b3d91;
+        border-radius: 5px;
+        padding: 6px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        min-height: 0;
+        min-width: 0;
+    }
+
+    /* Proportional distribution to consume 100% of vertical height */
+    #announcements { flex: 1.1; }
+    #courses       { flex: 1.25; }
+    #schedule      { flex: 1.25; }
+
+    #faculty       { flex: 0.95; }
+    #contact       { flex: 1.45; }
+    #accessibility { flex: 1.2; }
+
+    h2 {
+        font-size: 0.82rem;
+        color: #0b3d91;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        border-bottom: 1.5px solid #0b3d91;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+        text-align: center;
+    }
+
+    /* Announcements List */
+    .announcements-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        justify-content: space-evenly;
+        height: 100%;
+    }
+
+    .announcements-list li {
+        font-size: 0.72rem;
+        color: #1e293b;
+        background: #f8fafc;
+        border-left: 3px solid #0b3d91;
+        padding: 3px 6px;
+        line-height: 1.25;
+    }
+
+    /* Accessible High-Contrast Data Tables */
+    table {
+        width: 100%;
+        height: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 1.5px solid #0b3d91;
+        font-size: 0.72rem;
+    }
+
+    table th {
+        background-color: #f0f4f8;
+        color: #0b3d91;
+        font-size: 0.74rem;
+        padding: 3px 6px;
+        border: 1px solid #0b3d91;
+        text-align: center;
+    }
+
+    table td {
+        padding: 3px 6px;
+        border: 1px solid #0b3d91;
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    table tr:nth-child(even) td {
+        background-color: #f8fafc;
+    }
+
+    /* Faculty Member Layout */
+    .faculty-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 100%;
+        justify-content: center;
+    }
+
+    .faculty-img {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        border: 2px solid #0b3d91;
+        object-fit: cover;
+        background-color: #e2e8f0;
+        flex-shrink: 0;
+    }
+
+    address {
+        font-style: normal;
+        font-size: 0.74rem;
+        line-height: 1.35;
+        color: #1e293b;
+    }
+
+    address b {
+        color: #0b3d91;
+        font-size: 0.82rem;
+    }
+
+    address a {
+        color: #0000ee;
+        font-weight: 600;
+    }
+
+    /* Accessible Contact Form */
+    form {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    fieldset {
+        border: 1px solid #94a3b8;
+        border-radius: 4px;
+        padding: 4px 8px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        min-height: 0;
+    }
+
+    legend {
+        font-size: 0.75rem;
+        font-weight: bold;
+        color: #0b3d91;
+        padding: 0 4px;
+    }
+
+    .form-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-row label {
+        width: 80px;
+        font-size: 0.72rem;
+        font-weight: bold;
+        color: #1e293b;
+        flex-shrink: 0;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row textarea {
+        flex: 1;
+        padding: 3px 6px;
+        border: 1px solid #94a3b8;
+        border-radius: 3px;
+        font-size: 0.72rem;
+        font-family: inherit;
+        background-color: #ffffff;
+        color: #000000;
+        min-width: 0;
+    }
+
+    .form-row textarea {
+        resize: none;
+        height: 32px;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    input[type="submit"], input[type="reset"] {
+        padding: 3px 12px;
+        font-size: 0.72rem;
+        font-weight: bold;
+        border-radius: 3px;
+        cursor: pointer;
+        border: 1px solid #0b3d91;
+    }
+
+    input[type="submit"] {
+        background-color: #0b3d91;
+        color: #ffffff;
+    }
+
+    input[type="reset"] {
+        background-color: #ffffff;
+        color: #0b3d91;
+    }
+
+    .shortcut-note {
+        font-size: 0.67rem;
+        color: #475569;
+        font-style: italic;
+        text-align: center;
+        margin-top: 1px;
+    }
+
+    /* Accessibility Checklist Grid */
+    .a11y-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        height: 100%;
+        align-content: space-evenly;
+    }
+
+    .a11y-item {
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 3px;
+        padding: 3px 6px;
+        font-size: 0.68rem;
+        color: #334155;
+        line-height: 1.2;
+    }
+
+    .a11y-item strong {
+        color: #0b3d91;
+        display: block;
+    }
+
+    /* Footer */
+    footer {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        padding: 3px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+        font-size: 0.70rem;
+        color: #64748b;
+    }
+
+    footer strong {
+        color: #0b3d91;
+    }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Question 10 Header Banner -->
+
+<!-- Header & Quick Nav -->
+<header>
+    <div class="brand-group">
+        <h1>STUDENT PORTAL</h1>
+        <p>An Accessible Learning Environment</p>
+    </div>
+    <nav aria-label="Main navigation">
+        <b>Quick Links:</b>
+        <a href="#announcements">Announcements</a> |
+        <a href="#courses">Courses</a> |
+        <a href="#schedule">Schedule</a> |
+        <a href="#faculty">Faculty</a> |
+        <a href="#contact">Contact Us</a>
+    </nav>
+</header>
+
+<!-- Main Balanced Grid Container -->
+<main id="main-content">
+    <!-- Left Column: Announcements, Available Courses, Class Schedule -->
+    <div class="grid-column">
+        <!-- 1. Announcements -->
+        <section id="announcements" class="card" aria-labelledby="heading-announcements">
+            <h2 id="heading-announcements">ANNOUNCEMENTS</h2>
+            <ul class="announcements-list">
+                <li>Mid-semester exams scheduled from November 15 to November 25, 2024</li>
+                <li>College will remain closed on November 2nd for Diwali vacation</li>
+                <li>New library books have been added - visit the library for details</li>
+                <li>Sports week registration open till November 10, 2024</li>
+            </ul>
+        </section>
+
+        <!-- 2. Available Courses Table -->
+        <section id="courses" class="card" aria-labelledby="heading-courses">
+            <h2 id="heading-courses">AVAILABLE COURSES</h2>
+            <table summary="Course name, code, credits and instructor for each available course">
+                <thead>
+                    <tr>
+                        <th scope="col">Course Name</th>
+                        <th scope="col">Code</th>
+                        <th scope="col">Credits</th>
+                        <th scope="col">Instructor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Web Development</th>
+                        <td>WD-101</td>
+                        <td>4</td>
+                        <td>Prof. Anjali Sharma</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Database Management</th>
+                        <td>DB-201</td>
+                        <td>3</td>
+                        <td>Dr. Suresh Gupta</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Programming in C</th>
+                        <td>PC-102</td>
+                        <td>3</td>
+                        <td>Prof. Ravi Patel</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Data Structures</th>
+                        <td>DS-203</td>
+                        <td>4</td>
+                        <td>Dr. Neha Kapoor</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3. Class Schedule Table -->
+        <section id="schedule" class="card" aria-labelledby="heading-schedule">
+            <h2 id="heading-schedule">CLASS SCHEDULE</h2>
+            <table summary="Day, time, subject and room for the weekly class schedule">
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Time</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Room</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Monday</th>
+                        <td>9:00 AM - 10:30 AM</td>
+                        <td>Web Development</td>
+                        <td>Room 101</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Tuesday</th>
+                        <td>11:00 AM - 12:30 PM</td>
+                        <td>Database Management</td>
+                        <td>Room 102</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Wednesday</th>
+                        <td>9:00 AM - 10:30 AM</td>
+                        <td>Programming in C</td>
+                        <td>Lab 2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Thursday</th>
+                        <td>11:00 AM - 12:30 PM</td>
+                        <td>Data Structures</td>
+                        <td>Room 103</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Right Column: Faculty Profile, Accessible Form, Accessibility Highlights -->
+    <div class="grid-column">
+        <!-- 4. Faculty Profile -->
+        <section id="faculty" class="card" aria-labelledby="heading-faculty">
+            <h2 id="heading-faculty">FACULTY MEMBERS</h2>
+            <div class="faculty-wrapper">
+                <img src="faculty1.jpg" 
+                     alt="Photo of Dr. Ramesh Kumar, Head of the Computer Science Department" 
+                     class="faculty-img"
+                     onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 fill=%22%230b3d91%22/><text x=%2240%22 y=%2248%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22>DR</text></svg>'">
+                <address>
+                    <b>Dr. Ramesh Kumar</b><br>
+                    Head, Department of Computer Science<br>
+                    Email: <a href="mailto:ramesh@college.edu">ramesh@college.edu</a><br>
+                    Phone: +91-9876543210
+                </address>
+            </div>
+        </section>
+
+        <!-- 5. Accessible Contact Form -->
+        <section id="contact" class="card" aria-labelledby="heading-contact">
+            <h2 id="heading-contact">CONTACT FORM</h2>
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Send us a message</legend>
+                    
+                    <div class="form-row">
+                        <label for="name">Full Name: *</label>
+                        <input type="text" name="name" id="name" placeholder="Enter your full name" required autocomplete="name">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email: *</label>
+                        <input type="email" name="email" id="email" placeholder="your@email.com" required autocomplete="email">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="message">Message: *</label>
+                        <textarea name="message" id="message" rows="2" placeholder="Type your message here" required></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <input type="submit" value="Submit" accesskey="s" title="Submit form (Alt+S)">
+                        <input type="reset" value="Clear" accesskey="c" title="Clear form (Alt+C)">
+                    </div>
+
+                    <p class="shortcut-note">
+                        Shortcuts: <strong>Alt+S</strong> to submit, <strong>Alt+C</strong> to clear. Use <strong>Tab</strong> to navigate.
+                    </p>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- 6. Accessibility Features Implemented -->
+        <section id="accessibility" class="card" aria-labelledby="heading-a11y">
+            <h2 id="heading-a11y">ACCESSIBILITY COMPLIANCE (WCAG 2.1)</h2>
+            <div class="a11y-grid">
+                <div class="a11y-item">
+                    <strong>Semantic Elements</strong>
+                    header, nav, main, section, address, footer
+                </div>
+                <div class="a11y-item">
+                    <strong>Meaningful Alt Text</strong>
+                    Descriptive text for all non-text media
+                </div>
+                <div class="a11y-item">
+                    <strong>Explicit Form Labels</strong>
+                    Linked for/id attributes with required indicators
+                </div>
+                <div class="a11y-item">
+                    <strong>Keyboard Friendly</strong>
+                    Accesskeys (Alt+S, Alt+C) & visible focus rings
+                </div>
+                <div class="a11y-item">
+                    <strong>High Contrast</strong>
+                    Exceeds 4.5:1 ratio for low-vision readers
+                </div>
+                <div class="a11y-item">
+                    <strong>Table Scopes</strong>
+                    scope="col" and scope="row" for screen readers
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p><strong>Standards:</strong> WCAG 2.1 AA Compliant &bull; Semantic HTML5 &bull; ARIA Enhanced</p>
+    <p>&copy; 2024 Student Portal. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
