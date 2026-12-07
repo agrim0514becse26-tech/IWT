@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Fest 2026 - VISION 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Strict single-page viewport lock */
+        html, body {
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Minimal Card Style */
+        header, section, footer {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            background-color: #b9bdc6;
+            color: #3f4e6b;
+            border: none;
+            padding: 14px 20px;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            margin-top: 3px;
+        }
+
+        /* Main Grid/Container */
+        .container {
+            flex: 1;
+            display: flex;
+            gap: 14px;
+            min-height: 0; /* Crucial: stops flex children from overflowing 100vh */
+        }
+
+        .left, .right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 0;
+        }
+
+        /* Distribute vertical space in left column */
+        .left section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+
+        .left section:nth-child(1) { flex: 1.1; }
+        .left section:nth-child(2) { flex: 1.5; }
+        .left section:nth-child(3) { flex: 1; }
+
+        /* Distribute vertical space in right column */
+        .right section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        /* Headings */
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+
+        p, li {
+            font-size: 0.94rem;
+            line-height: 1.45;
+            color: #475569;
+        }
+
+        /* Overview Badges / Stats to utilize empty space */
+        .stats-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .stat-badge {
+            flex: 1;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+        }
+
+        .stat-badge strong {
+            display: block;
+            color: #131415;
+            font-size: 0.98rem;
+        }
+
+        .stat-badge span {
+            font-size: 0.76rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Event List */
+        ul {
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            flex: 1;
+            margin: 4px 0;
+        }
+
+        li {
+            margin-bottom: 2px;
+        }
+
+        /* Deadline Banner */
+        .deadline-text {
+            color: #090e1d;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: #eff6ff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 4px solid #010814;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Responsive Media: Stretches to fill 100% of the remaining card space */
+        img, video {
+            width: 100%;
+            height: 100%;
+            flex: 1;
+            min-height: 0;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background-color: #020617;
+            display: block;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 8px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        /* Audio Note to fill space evenly */
+        .track-info {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+            padding: 10px 16px;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        footer strong {
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>VISION 2026:Tech Night by Agrim</h1>
+        <p>Department of Computer Science &amp; Engineering</p>
+        <p><strong>Date:</strong> 28th - 29th October 2026 &nbsp;|&nbsp; <strong>Venue:</strong> College Auditorium &amp; Main Labs</p>
+    </header>
+
+    <div class="container">
+        <!-- Left Column: Details, Events, Track -->
+        <div class="left">
+            <section>
+                <h2>Event Overview</h2>
+                <p>An intensive two-day technical fest showcasing student talent across software development, algorithmic problem-solving, and web interface engineering.</p>
+                <div class="stats-row">
+                    <div class="stat-badge">
+                        <strong>50,000+</strong>
+                        <span>Prize Pool</span>
+                    </div>
+                    <div class="stat-badge">
+                        <strong>3 Tracks</strong>
+                        <span>Competitions</span>
+                    </div>
+                    <div class="stat-badge">
+                        <strong>Certified</strong>
+                        <span>All Participants</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Key Events</h2>
+                <ul>
+                    <li><strong>Speed Coding:</strong> 60-minute algorithmic contest in C, C++, or Python.</li>
+                    <li><strong>Web-A-Thon:</strong> Design and build a clean, responsive UI within 3 hours.</li>
+                    <li><strong>Tech Quiz:</strong> Multi-round battle on OS, hardware, and networks.</li>
+                </ul>
+                <div class="deadline-text">
+                    Registration Deadline: <strong>24th October 2026, 11:59 PM</strong>
+                </div>
+            </section>
+
+            <section>
+                <h3>Festival Theme Track (Audio)</h3>
+                <p>Stream the official festival sound track produced for VISION 2026:</p>
+                <audio controls>
+                    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <p class="track-info">Format: Stereo MP3 | Official Vision Beats</p>
+            </section>
+        </div>
+
+        <!-- Right Column: Full-Height Photo & Video -->
+        <div class="right">
+            <section>
+                <h2>Image</h2>
+                <img src="r.jpg" alt="Tech Fest Stage" onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80'">
+            </section>
+
+            <section>
+                <h2>Video</h2>
+                <video controls poster="https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80">
+                    <source src="teaser.mp4" type="video/mp4">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contact: <strong>techfest@chitkara.edu.in</strong> &nbsp;|&nbsp; Helpline: <strong>+91 98765 43210</strong> &nbsp;|&nbsp; Student Coordinators: Desk B</p>
+    </footer>
+
+</body>
+</html>
