@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Specification: Web Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f7f8fa;
+            color: #1a1f2c;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100vh;
+            padding: 14px 22px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header: Centered Title Layout --- */
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .header-side-left 
+
+        .title-group {
+            grid-column: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.03em;
+        }
+
+        .code-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #475569;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .meta-pill {
+            grid-column: 3;
+            text-align: right;
+            font-size: 0.78rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* --- Minimal Navigation --- */
+        nav {
+            display: flex;
+            gap: 6px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 10px;
+        }
+
+        nav a {
+            flex: 1;
+            text-align: center;
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.79rem;
+            font-weight: 600;
+            padding: 4px 0;
+            border-radius: 5px;
+            transition: all 0.15s ease;
+        }
+
+        nav a:hover {
+            color: #0f172a;
+            background: #f1f5f9;
+        }
+
+        /* --- Content Grid --- */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            min-height: 0;
+        }
+
+        /* --- Card Containers --- */
+        .box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 4px;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 11px;
+            background: #0f172a;
+            border-radius: 1px;
+        }
+
+        p, li {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #334155;
+        }
+
+        ul, ol {
+            padding-left: 17px;
+        }
+
+        li {
+            margin-bottom: 2px;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Detailed Roadmap Styling --- */
+        .syllabus-list {
+            padding-left: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .syllabus-list > li {
+            font-size: 0.8rem;
+            line-height: 1.35;
+        }
+
+        .syllabus-sub {
+            list-style-type: disc;
+            padding-left: 14px;
+            margin-top: 1px;
+        }
+
+        .syllabus-sub li {
+            font-size: 0.74rem;
+            color: #64748b;
+            line-height: 1.3;
+        }
+
+        /* --- References Grid --- */
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 6px;
+            flex: 1;
+            margin-top: 4px;
+        }
+
+        .link-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 5px 10px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1px;
+            transition: all 0.15s ease;
+        }
+
+        .link-card:hover {
+            border-color: #94a3b8;
+            background: #ffffff;
+        }
+
+        .link-card strong {
+            font-size: 0.78rem;
+            color: #0f172a;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .link-card span {
+            font-size: 0.7rem;
+            color: #64748b;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* --- Tables --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        th, td {
+            padding: 4px 7px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        th {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            color: #334155;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 6px;
+            margin-top: 6px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.72rem;
+            color: #64748b;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-side-left"></div>
+        <div class="title-group">
+            <h1>Web Technologies & Systems designed for Project By Agrim</h1>
+           
+        </div>
+       
+    </header>
+
+    <nav>
+        <a href="#overview">Overview</a>
+        <a href="#prerequisites">Prerequisites</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#grading">Grading Matrix</a>
+        <a href="#links">Resources</a>
+    </nav>
+
+    <div class="container">
+        <!-- Left Column -->
+        <div class="column">
+            <div class="box" id="overview">
+                <h2>Overview & Architecture</h2>
+                <p>Foundations of client-server software engineering, browser execution runtimes, and distributed web interfaces.</p>
+                <ul>
+                    <li>HTTP/3 transport semantics, DNS routing, and state mechanics</li>
+                    <li>DOM object graphs, document lifecycle, and accessibility trees</li>
+                    <li>CSS rendering pipelines: layout engines, stacking, and paint cycles</li>
+                    <li>Asynchronous JavaScript: Event loop, Promises, and Web APIs</li>
+                </ul>
+            </div>
+
+            <div class="box" id="prerequisites">
+                <h2>Technical Baseline</h2>
+                <p>Prerequisites for development environment setups:</p>
+                <ol>
+                    <li>Basic knowledge of algorithms, loops, and data structures</li>
+                    <li>POSIX command-line basics (terminal navigation, file permissions)</li>
+                    <li>VS Code editor with Git version control and remote SSH tooling</li>
+                </ol>
+            </div>
+
+            <div class="box" id="links">
+                <h2>Standard References</h2>
+                <div class="links-grid">
+                    <a href="https://developer.mozilla.org" target="_blank" class="link-card">
+                        <strong>MDN Web Docs</strong>
+                        <span>developer.mozilla.org</span>
+                    </a>
+                    <a href="https://tc39.es" target="_blank" class="link-card">
+                        <strong>ECMA Specification</strong>
+                        <span>tc39.es/ecma262</span>
+                    </a>
+                    <a href="https://web.dev" target="_blank" class="link-card">
+                        <strong>web.dev Standards</strong>
+                        <span>web.dev/explore</span>
+                    </a>
+                    <a href="https://www.w3.org" target="_blank" class="link-card">
+                        <strong>W3C Recommendations</strong>
+                        <span>w3.org/standards</span>
+                    </a>
+                    <a href="https://caniuse.com" target="_blank" class="link-card">
+                        <strong>Can I Use (Support)</strong>
+                        <span>caniuse.com</span>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="link-card">
+                        <strong>Lab Repositories</strong>
+                        <span>github.com/classroom</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="column">
+            <div class="box" id="syllabus">
+                <h2>Curriculum Roadmap</h2>
+                <ol class="syllabus-list">
+                    <li>
+                        <strong>Unit 1 &bull; Web Architecture & Networking</strong>
+                        <ul class="syllabus-sub">
+                            <li>HTTP/3 request lifecycle, headers, DNS lookup, caching & browser render engine</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Unit 2 &bull; HTML5 & Document Semantics</strong>
+                        <ul class="syllabus-sub">
+                            <li>Semantic layout tags, tables, accessible forms, inputs & ARIA primitives</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Unit 3 &bull; CSS Layout Engineering</strong>
+                        <ul class="syllabus-sub">
+                            <li>Box model, multi-axis Flexbox, CSS Grid subgrids & responsive breakpoints</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Unit 4 &bull; JavaScript, DOM & Async APIs</strong>
+                        <ul class="syllabus-sub">
+                            <li>Event bubbling/delegation, DOM manipulation, Promises, Fetch API & JSON parsing</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="box" id="schedule">
+                <h2>Session Schedule</h2>
+                <table>
+                    <thead>
+                        <tr><th>Type</th><th>Cadence</th><th>Timing</th><th>Location</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Lecture</td><td>Mon / Wed</td><td>10:00 – 11:30 AM</td><td>Room 402</td></tr>
+                        <tr><td>Practical</td><td>Friday</td><td>02:00 – 04:00 PM</td><td>Software Lab 3</td></tr>
+                        <tr><td>Tutorial</td><td>Tuesday</td><td>03:30 – 04:30 PM</td><td>Seminar Hall A</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box" id="grading">
+                <h2>Assessment Matrix</h2>
+                <table>
+                    <thead>
+                        <tr><th>Evaluation Component</th><th>Format</th><th>Weight</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Continuous Lab Practicals</td><td>Weekly Code Reviews</td><td>30%</td></tr>
+                        <tr><td>Mid-Term Examination</td><td>Written Theory + Syntax</td><td>30%</td></tr>
+                        <tr><td>Final Capstone & End-Term</td><td>System Project + Practical</td><td>40%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span>Department of Computer Science & Engineering</span>
+        <span>Generated for Viewport Single-Screen Display</span>
+    </footer>
+
+</body>
+</html>
